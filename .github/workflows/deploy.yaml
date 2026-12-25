@@ -22,4 +22,3 @@ jobs:
 
       - name: "Deploy Application"
         run: echo "Deploy Application"
-		   
