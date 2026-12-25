@@ -1,0 +1,25 @@
+name: Simple Devops Pipeline
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+
+  devops:
+    name: Devops Job
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: "Building Application"
+        run: echo "Building Application"
+
+      - name: "Test Application"
+        run: echo "Testing Application"
+
+      - name: "Deploy Application"
+        run: echo "Deploy Application"
+		   

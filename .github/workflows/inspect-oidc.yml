@@ -1,0 +1,36 @@
+<<<<<<< HEAD
+name: Inspect OIDC identity
+
+on:
+  workflow_dispatch:
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - name: Print selected claims only
+        shell: python
+        run: |
+          import base64
+          import json
+          import os
+          import urllib.parse
+          import urllib.request
+
+          # Inspection only: decoding is not signature verification.
+          # AWS STS performs verification when the token is exchanged.
+          url = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]
+          url += "&audience=" + urllib.parse.quote("sts.amazonaws.com", safe="")
+          request = urllib.request.Request(url, headers={
+              "Authorization": "Bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]
+          })
+          with urllib.request.urlopen(request, timeout=30) as response:
+              token = json.load(response)["value"]
+          payload = token.split(".")[1]
+          claims = json.loads(base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4)))
+          print(json.dumps({key: claims[key] for key in ("iss", "aud", "sub", "exp")}, indent=2))
+=======
+
+>>>>>>> 4ddfebc (Create inspect-oidc.yml)
